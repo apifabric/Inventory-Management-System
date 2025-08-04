@@ -1,0 +1,111 @@
+// Copy this text, paste to https://dbdiagram.io/d
+// Or, https://databasediagram.com/app
+// Or, view in VSCode with extension: "DBML Live Preview"
+
+Project DBML {
+  Note: '''
+Barcodescan: Represents each time a barcode is scanned to update stock information.
+Product: Represents the products available for sale, registered with unique barcodes.
+Chat: Chat interaction logs between the system and the user regarding stock notifications.
+User: Represents system users who interact with the inventory system.
+Inventoryalertsetting: Settings for alerting users when product stock falls below a specific threshold.
+Notification: Stores notifications sent to users regarding product stock status.
+Productcategory: Categories for organizing products into types like groceries, electronics, etc.
+Restock: Records restocking actions for each product.
+Sale: Represents a sale transaction for a product with the quantity sold.
+Stock: Represents the quantity of each product available in stock.
+Stocktransaction: Records all transactions involving stock increases and decreases.
+Supplier: Stores information about suppliers providing products to stock.
+'''
+}
+
+Table Barcodescan {
+    id INTEGER [primary key]
+    product_id INTEGER 
+    date_scanned DATE 
+    }
+
+Table Product {
+    id INTEGER [primary key]
+    name VARCHAR 
+    description VARCHAR 
+    barcode VARCHAR 
+    }
+
+Table Chat {
+    id INTEGER [primary key]
+    user_id INTEGER 
+    message VARCHAR 
+    date_sent DATE 
+    }
+
+Table User {
+    id INTEGER [primary key]
+    username VARCHAR 
+    email VARCHAR 
+    phone VARCHAR 
+    }
+
+Table Inventoryalertsetting {
+    id INTEGER [primary key]
+    product_id INTEGER 
+    alert_threshold INTEGER 
+    }
+
+Table Notification {
+    id INTEGER [primary key]
+    message VARCHAR 
+    date_created DATE 
+    }
+
+Table Productcategory {
+    id INTEGER [primary key]
+    name VARCHAR 
+    description VARCHAR 
+    }
+
+Table Restock {
+    id INTEGER [primary key]
+    product_id INTEGER 
+    date_restocked DATE 
+    quantity_restocked INTEGER 
+    }
+
+Table Sale {
+    id INTEGER [primary key]
+    product_id INTEGER 
+    date_sold DATE 
+    quantity_sold INTEGER 
+    }
+
+Table Stock {
+    id INTEGER [primary key]
+    product_id INTEGER 
+    quantity INTEGER 
+    }
+
+Table Stocktransaction {
+    id INTEGER [primary key]
+    product_id INTEGER 
+    transaction_type VARCHAR 
+    quantity INTEGER 
+    transaction_date DATE 
+    }
+
+Table Supplier {
+    id INTEGER [primary key]
+    company_name VARCHAR 
+    contact_name VARCHAR 
+    contact_email VARCHAR 
+    }
+
+
+
+// Relationships
+    Ref: Barcodescan.(product_id) < Product.(id)
+    Ref: Chat.(user_id) < User.(id)
+    Ref: Inventoryalertsetting.(product_id) < Product.(id)
+    Ref: Restock.(product_id) < Product.(id)
+    Ref: Sale.(product_id) < Product.(id)
+    Ref: Stock.(product_id) < Product.(id)
+    Ref: Stocktransaction.(product_id) < Product.(id)

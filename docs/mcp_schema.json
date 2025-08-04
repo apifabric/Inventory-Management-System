@@ -1,0 +1,264 @@
+{
+    "tool_type": "json-api",
+    "schema_version": "1.0",
+    "base_url": "http://localhost:5656/api",
+    "description": "API Logic Project: Inventory_Management_System",
+    "resources": [
+        {
+            "name": "Barcodescan",
+            "path": "/Barcodescan",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "product_id",
+                "date_scanned"
+            ],
+            "filterable": [
+                "id",
+                "product_id",
+                "date_scanned"
+            ]
+        },
+        {
+            "name": "Product",
+            "path": "/Product",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "name",
+                "description",
+                "barcode"
+            ],
+            "filterable": [
+                "id",
+                "name",
+                "description",
+                "barcode"
+            ]
+        },
+        {
+            "name": "Chat",
+            "path": "/Chat",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "user_id",
+                "message",
+                "date_sent"
+            ],
+            "filterable": [
+                "id",
+                "user_id",
+                "message",
+                "date_sent"
+            ]
+        },
+        {
+            "name": "User",
+            "path": "/User",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "username",
+                "email",
+                "phone"
+            ],
+            "filterable": [
+                "id",
+                "username",
+                "email",
+                "phone"
+            ]
+        },
+        {
+            "name": "Inventoryalertsetting",
+            "path": "/Inventoryalertsetting",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "product_id",
+                "alert_threshold"
+            ],
+            "filterable": [
+                "id",
+                "product_id",
+                "alert_threshold"
+            ]
+        },
+        {
+            "name": "Notification",
+            "path": "/Notification",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "message",
+                "date_created"
+            ],
+            "filterable": [
+                "id",
+                "message",
+                "date_created"
+            ]
+        },
+        {
+            "name": "Productcategory",
+            "path": "/Productcategory",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "name",
+                "description"
+            ],
+            "filterable": [
+                "id",
+                "name",
+                "description"
+            ]
+        },
+        {
+            "name": "Restock",
+            "path": "/Restock",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "product_id",
+                "date_restocked",
+                "quantity_restocked"
+            ],
+            "filterable": [
+                "id",
+                "product_id",
+                "date_restocked",
+                "quantity_restocked"
+            ]
+        },
+        {
+            "name": "Sale",
+            "path": "/Sale",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "product_id",
+                "date_sold",
+                "quantity_sold"
+            ],
+            "filterable": [
+                "id",
+                "product_id",
+                "date_sold",
+                "quantity_sold"
+            ]
+        },
+        {
+            "name": "Stock",
+            "path": "/Stock",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "product_id",
+                "quantity"
+            ],
+            "filterable": [
+                "id",
+                "product_id",
+                "quantity"
+            ]
+        },
+        {
+            "name": "Stocktransaction",
+            "path": "/Stocktransaction",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "product_id",
+                "transaction_type",
+                "quantity",
+                "transaction_date"
+            ],
+            "filterable": [
+                "id",
+                "product_id",
+                "transaction_type",
+                "quantity",
+                "transaction_date"
+            ]
+        },
+        {
+            "name": "Supplier",
+            "path": "/Supplier",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "company_name",
+                "contact_name",
+                "contact_email"
+            ],
+            "filterable": [
+                "id",
+                "company_name",
+                "contact_name",
+                "contact_email"
+            ]
+        }
+    ]
+}

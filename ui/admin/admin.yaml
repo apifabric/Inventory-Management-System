@@ -1,0 +1,311 @@
+about:
+  date: August 04, 2025 04:37:46
+  recent_changes: works with modified safrs-react-admin
+  version: 0.0.0
+api_root: '{http_type}://{swagger_host}:{port}/{api}'
+authentication: '{system-default}'
+info:
+  number_relationships: 7
+  number_tables: 12
+info_toggle_checked: true
+resources:
+  Barcodescan:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: product_id
+      required: true
+    - name: date_scanned
+      required: true
+      type: DATE
+    description: Represents each time a barcode is scanned to update stock information.
+    info_list: Represents each time a barcode is scanned to update stock information.
+    tab_groups:
+    - direction: toone
+      fks:
+      - product_id
+      name: product
+      resource: Product
+    type: Barcodescan
+    user_key: id
+  Chat:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: user_id
+      required: true
+    - name: message
+      required: true
+    - name: date_sent
+      type: DATE
+    description: Chat interaction logs between the system and the user regarding stock
+      notifications.
+    info_list: Chat interaction logs between the system and the user regarding stock
+      notifications.
+    tab_groups:
+    - direction: toone
+      fks:
+      - user_id
+      name: user
+      resource: User
+    type: Chat
+    user_key: id
+  Inventoryalertsetting:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: product_id
+      required: true
+    - name: alert_threshold
+      required: true
+    description: Settings for alerting users when product stock falls below a specific
+      threshold.
+    info_list: Settings for alerting users when product stock falls below a specific
+      threshold.
+    tab_groups:
+    - direction: toone
+      fks:
+      - product_id
+      name: product
+      resource: Product
+    type: Inventoryalertsetting
+    user_key: id
+  Notification:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: message
+      required: true
+    - name: date_created
+      required: true
+      type: DATE
+    description: Stores notifications sent to users regarding product stock status.
+    info_list: Stores notifications sent to users regarding product stock status.
+    type: Notification
+    user_key: id
+  Product:
+    attributes:
+    - label: ' name*'
+      name: name
+      required: true
+      search: true
+      sort: true
+    - name: description
+    - name: barcode
+      required: true
+    - name: id
+    description: Represents the products available for sale, registered with unique
+      barcodes.
+    info_list: Represents the products available for sale, registered with unique
+      barcodes.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - product_id
+      name: BarcodescanList
+      resource: Barcodescan
+    - direction: tomany
+      fks:
+      - product_id
+      name: InventoryalertsettingList
+      resource: Inventoryalertsetting
+    - direction: tomany
+      fks:
+      - product_id
+      name: RestockList
+      resource: Restock
+    - direction: tomany
+      fks:
+      - product_id
+      name: SaleList
+      resource: Sale
+    - direction: tomany
+      fks:
+      - product_id
+      name: StockList
+      resource: Stock
+    - direction: tomany
+      fks:
+      - product_id
+      name: StocktransactionList
+      resource: Stocktransaction
+    type: Product
+    user_key: name
+  Productcategory:
+    attributes:
+    - label: ' name*'
+      name: name
+      required: true
+      search: true
+      sort: true
+    - name: description
+    - name: id
+    description: Categories for organizing products into types like groceries, electronics,
+      etc.
+    info_list: Categories for organizing products into types like groceries, electronics,
+      etc.
+    type: Productcategory
+    user_key: name
+  Restock:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: product_id
+      required: true
+    - name: date_restocked
+      type: DATE
+    - name: quantity_restocked
+      required: true
+    description: Records restocking actions for each product.
+    info_list: Records restocking actions for each product.
+    tab_groups:
+    - direction: toone
+      fks:
+      - product_id
+      name: product
+      resource: Product
+    type: Restock
+    user_key: id
+  Sale:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: product_id
+      required: true
+    - name: date_sold
+      type: DATE
+    - name: quantity_sold
+      required: true
+    description: Represents a sale transaction for a product with the quantity sold.
+    info_list: Represents a sale transaction for a product with the quantity sold.
+    tab_groups:
+    - direction: toone
+      fks:
+      - product_id
+      name: product
+      resource: Product
+    type: Sale
+    user_key: id
+  Stock:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: product_id
+      required: true
+    - name: quantity
+      required: true
+    description: Represents the quantity of each product available in stock.
+    info_list: Represents the quantity of each product available in stock.
+    tab_groups:
+    - direction: toone
+      fks:
+      - product_id
+      name: product
+      resource: Product
+    type: Stock
+    user_key: id
+  Stocktransaction:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: product_id
+      required: true
+    - name: transaction_type
+      required: true
+    - name: quantity
+      required: true
+    - name: transaction_date
+      type: DATE
+    description: Records all transactions involving stock increases and decreases.
+    info_list: Records all transactions involving stock increases and decreases.
+    tab_groups:
+    - direction: toone
+      fks:
+      - product_id
+      name: product
+      resource: Product
+    type: Stocktransaction
+    user_key: id
+  Supplier:
+    attributes:
+    - label: ' company_name*'
+      name: company_name
+      required: true
+      search: true
+      sort: true
+    - name: contact_name
+    - name: contact_email
+      required: true
+    - name: id
+    description: Stores information about suppliers providing products to stock.
+    info_list: Stores information about suppliers providing products to stock.
+    type: Supplier
+    user_key: company_name
+  User:
+    attributes:
+    - label: ' username*'
+      name: username
+      required: true
+      search: true
+      sort: true
+    - name: email
+      required: true
+    - name: phone
+    - name: id
+    description: Represents system users who interact with the inventory system.
+    info_list: Represents system users who interact with the inventory system.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - user_id
+      name: ChatList
+      resource: Chat
+    type: User
+    user_key: username
+settings:
+  HomeJS: /admin-app/home.js
+  max_list_columns: 8
+  style_guide:
+    applicationLocales:
+    - en
+    - es
+    currency_symbol: $
+    currency_symbol_position: left
+    date_format: LL
+    decimal_max: '1000000000'
+    decimal_min: '2'
+    decimal_separator: .
+    detail_mode: tab
+    edit_on_mode: dblclick
+    exclude_listpicker: false
+    include_translation: 'false'
+    keycloak_client_id: alsclient
+    keycloak_realm: kcals
+    keycloak_url: http://localhost:8080
+    locale: en
+    max_decimal_digits: '4'
+    min_decimal_digits: '2'
+    new_mode: dialog
+    pick_style: list
+    row_height: small,
+    serviceType: JSONAPI
+    startSessionPath: /auth/login
+    style: light
+    thousand_separator: ','
+    use_keycloak: 'false'

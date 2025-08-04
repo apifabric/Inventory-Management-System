@@ -1,0 +1,146 @@
+{
+    "models": [
+        {
+            "classname": "Product",
+            "code": "class Product(Base):\n    __tablename__ = 'product'\n    \n    id = Column(Integer, primary_key=True, autoincrement=True)\n    name = Column(String, nullable=False)\n    description = Column(String)\n    barcode = Column(String, nullable=False)",
+            "description": "Represents the products available for sale, registered with unique barcodes.",
+            "name": "Product"
+        },
+        {
+            "classname": "Stock",
+            "code": "class Stock(Base):\n    __tablename__ = 'stock'\n\n    id = Column(Integer, primary_key=True, autoincrement=True)\n    product_id = Column(Integer, ForeignKey('product.id'), nullable=False)\n    quantity = Column(Integer, nullable=False)",
+            "description": "Represents the quantity of each product available in stock.",
+            "name": "Stock"
+        },
+        {
+            "classname": "Sale",
+            "code": "class Sale(Base):\n    __tablename__ = 'sale'\n\n    id = Column(Integer, primary_key=True, autoincrement=True)\n    product_id = Column(Integer, ForeignKey('product.id'), nullable=False)\n    date_sold = Column(Date)\n    quantity_sold = Column(Integer, nullable=False)",
+            "description": "Represents a sale transaction for a product with the quantity sold.",
+            "name": "Sale"
+        },
+        {
+            "classname": "Notification",
+            "code": "class Notification(Base):\n    __tablename__ = 'notification'\n\n    id = Column(Integer, primary_key=True, autoincrement=True)\n    message = Column(String, nullable=False)\n    date_created = Column(Date, nullable=False)",
+            "description": "Stores notifications sent to users regarding product stock status.",
+            "name": "Notification"
+        },
+        {
+            "classname": "User",
+            "code": "class User(Base):\n    __tablename__ = 'user'\n\n    id = Column(Integer, primary_key=True, autoincrement=True)\n    username = Column(String, nullable=False, unique=True)\n    email = Column(String, nullable=False, unique=True)\n    phone = Column(String, unique=True)",
+            "description": "Represents system users who interact with the inventory system.",
+            "name": "User"
+        },
+        {
+            "classname": "Restock",
+            "code": "class Restock(Base):\n    __tablename__ = 'restock'\n\n    id = Column(Integer, primary_key=True, autoincrement=True)\n    product_id = Column(Integer, ForeignKey('product.id'), nullable=False)\n    date_restocked = Column(Date)\n    quantity_restocked = Column(Integer, nullable=False)",
+            "description": "Records restocking actions for each product.",
+            "name": "Restock"
+        },
+        {
+            "classname": "BarcodeScan",
+            "code": "class BarcodeScan(Base):\n    __tablename__ = 'barcodescan'\n\n    id = Column(Integer, primary_key=True, autoincrement=True)\n    product_id = Column(Integer, ForeignKey('product.id'), nullable=False)\n    date_scanned = Column(Date, nullable=False)",
+            "description": "Represents each time a barcode is scanned to update stock information.",
+            "name": "BarcodeScan"
+        },
+        {
+            "classname": "Supplier",
+            "code": "class Supplier(Base):\n    __tablename__ = 'supplier'\n\n    id = Column(Integer, primary_key=True, autoincrement=True)\n    company_name = Column(String, nullable=False)\n    contact_name = Column(String)\n    contact_email = Column(String, nullable=False)",
+            "description": "Stores information about suppliers providing products to stock.",
+            "name": "Supplier"
+        },
+        {
+            "classname": "ProductCategory",
+            "code": "class ProductCategory(Base):\n    __tablename__ = 'productcategory'\n\n    id = Column(Integer, primary_key=True, autoincrement=True)\n    name = Column(String, nullable=False)\n    description = Column(String)",
+            "description": "Categories for organizing products into types like groceries, electronics, etc.",
+            "name": "ProductCategory"
+        },
+        {
+            "classname": "InventoryAlertSetting",
+            "code": "class InventoryAlertSetting(Base):\n    __tablename__ = 'inventoryalertsetting'\n\n    id = Column(Integer, primary_key=True, autoincrement=True)\n    product_id = Column(Integer, ForeignKey('product.id'), nullable=False)\n    alert_threshold = Column(Integer, nullable=False)",
+            "description": "Settings for alerting users when product stock falls below a specific threshold.",
+            "name": "InventoryAlertSetting"
+        },
+        {
+            "classname": "Chat",
+            "code": "class Chat(Base):\n    __tablename__ = 'chat'\n\n    id = Column(Integer, primary_key=True, autoincrement=True)\n    user_id = Column(Integer, ForeignKey('user.id'), nullable=False)\n    message = Column(String, nullable=False)\n    date_sent = Column(Date)",
+            "description": "Chat interaction logs between the system and the user regarding stock notifications.",
+            "name": "Chat"
+        },
+        {
+            "classname": "StockTransaction",
+            "code": "class StockTransaction(Base):\n    __tablename__ = 'stocktransaction'\n\n    id = Column(Integer, primary_key=True, autoincrement=True)\n    product_id = Column(Integer, ForeignKey('product.id'), nullable=False)\n    transaction_type = Column(String, nullable=False)\n    quantity = Column(Integer, nullable=False)\n    transaction_date = Column(Date)",
+            "description": "Records all transactions involving stock increases and decreases.",
+            "name": "StockTransaction"
+        }
+    ],
+    "rules": [
+        {
+            "name": "NotifyUserOnStockDepletion",
+            "description": "Notify users when stock of a product is depleted.",
+            "use_case": "Stock Management",
+            "entity": "Notification",
+            "code": "Rule.count(derive=Stock.quantity, as_count_of=Sale, where=lambda row: row.product_id == Stock.product_id)\nRule.constraint(validate=Stock,\n                as_condition=lambda row: row.quantity == 0,\n                error_msg=\"Stock for product {row.product_id} is depleted.\")"
+        },
+        {
+            "name": "UpdateStockOnSale",
+            "description": "Update stock when a sale occurs, reducing the stock quantity accordingly.",
+            "use_case": "Sales Management",
+            "entity": "Stock",
+            "code": "Rule.sum(derive=Stock.quantity, as_sum_of=Sale.quantity_sold, where=lambda row: row.product_id == Stock.product_id)\nRule.formula(derive=Stock.quantity, \n             as_expression=lambda row: row.initial_quantity - row.total_quantity_sold)"
+        }
+    ],
+    "graphics": [],
+    "test_data": "",
+    "test_data_rows": [
+        {
+            "test_data_row_variable": "product1",
+            "code": "product1 = Product(id=1, name=\"Oil Bottle\", description=\"500ml Cooking Oil\", barcode=\"1234567890123\")"
+        },
+        {
+            "test_data_row_variable": "product2",
+            "code": "product2 = Product(id=2, name=\"Flour Pack\", description=\"1kg All-purpose Flour\", barcode=\"9876543210987\")"
+        },
+        {
+            "test_data_row_variable": "stock1",
+            "code": "stock1 = Stock(id=1, product_id=1, quantity=5)"
+        },
+        {
+            "test_data_row_variable": "stock2",
+            "code": "stock2 = Stock(id=2, product_id=2, quantity=10)"
+        },
+        {
+            "test_data_row_variable": "sale1",
+            "code": "sale1 = Sale(id=1, product_id=1, date_sold=date(2023, 2, 15), quantity_sold=5)"
+        },
+        {
+            "test_data_row_variable": "sale2",
+            "code": "sale2 = Sale(id=2, product_id=2, date_sold=date(2023, 1, 20), quantity_sold=2)"
+        },
+        {
+            "test_data_row_variable": "notification1",
+            "code": "notification1 = Notification(id=1, message=\"Stock for product Oil Bottle is depleted.\", date_created=date(2023, 2, 15))"
+        },
+        {
+            "test_data_row_variable": "notification2",
+            "code": "notification2 = Notification(id=2, message=\"Stock for product Flour Pack is below threshold.\", date_created=date(2023, 1, 21))"
+        },
+        {
+            "test_data_row_variable": "restock1",
+            "code": "restock1 = Restock(id=1, product_id=1, date_restocked=date(2023, 2, 16), quantity_restocked=10)"
+        },
+        {
+            "test_data_row_variable": "restock2",
+            "code": "restock2 = Restock(id=2, product_id=2, date_restocked=date(2023, 1, 25), quantity_restocked=15)"
+        },
+        {
+            "test_data_row_variable": "barcodeScan1",
+            "code": "barcodeScan1 = BarcodeScan(id=1, product_id=1, date_scanned=date(2023, 2, 15))"
+        },
+        {
+            "test_data_row_variable": "barcodeScan2",
+            "code": "barcodeScan2 = BarcodeScan(id=2, product_id=2, date_scanned=date(2023, 1, 18))"
+        }
+    ],
+    "test_data_sqlite": "INSERT INTO product (id, name, description, barcode) VALUES (1, 'Oil Bottle', '500ml Cooking Oil', '1234567890123');\nINSERT INTO product (id, name, description, barcode) VALUES (2, 'Flour Pack', '1kg All-purpose Flour', '9876543210987');\nINSERT INTO stock (id, product_id, quantity) VALUES (1, 1, 5);\nINSERT INTO stock (id, product_id, quantity) VALUES (2, 2, 10);\nINSERT INTO sale (id, product_id, date_sold, quantity_sold) VALUES (1, 1, '2023-02-15', 5);\nINSERT INTO sale (id, product_id, date_sold, quantity_sold) VALUES (2, 2, '2023-01-20', 2);\nINSERT INTO notification (id, message, date_created) VALUES (1, 'Stock for product Oil Bottle is depleted.', '2023-02-15');\nINSERT INTO notification (id, message, date_created) VALUES (2, 'Stock for product Flour Pack is below threshold.', '2023-01-21');\nINSERT INTO restock (id, product_id, date_restocked, quantity_restocked) VALUES (1, 1, '2023-02-16', 10);\nINSERT INTO restock (id, product_id, date_restocked, quantity_restocked) VALUES (2, 2, '2023-01-25', 15);\nINSERT INTO barcodescan (id, product_id, date_scanned) VALUES (1, 1, '2023-02-15');\nINSERT INTO barcodescan (id, product_id, date_scanned) VALUES (2, 2, '2023-01-18');",
+    "name": "Inventory Management System"
+}
